@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="container">
+
+    <!-- include header -->
+   <%- include('partials/header.ejs') %>
+
+    <div class="p-3 pt-md-5 m-md-3 text-center bg-body-tertiary">
+
+        <div class="book-hero position-relative overflow-hidden pt-lg-5 mx-auto mt-5 ">
+    
+            <div class="book-hero-img">
+                <img class="book-img-book" src="<%= book.cover %>" alt="">
+            </div>
+            <div class="book-hero-desc">
+                <h1 class="display-3 fw-bold">Title: <%= book.title %></h1>
+                <h1 class="display-3 fw-bold">book id: <%= book.id %></h1>
+                <div>
+                    <p>Rating: 
+                        <% for( let i = 1; i <= 5; i++ ) { %>
+                            <span class="fa fa-star <%= i<= book.rating ? 'checked' : '' %>"></span>
+                        <% } %>
+                    </p>
+                    <p>Date of entry: <%= book.date %></p>
+                    <div class="edit-summary-button edit" id="edit-summary-button">   
+                        <button type="button" class="btn btn-danger btn-sm edit-button" data-id ="<%= book.id %>" id="delete-btn" >     
+                            <a href="/delete/?id=<%= book.id %>" style="text-decoration: none; color: white;" >Delete
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                            </svg>
+                            </a>
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="p-3 pt-md-5 m-md-3 text-center bg-body-tertiary">
+
+        <div class="position-relative overflow-hidden pt-lg-5 mx-auto mt-5 ">
+    
+            <div class="text-start">   
+                       
+                <span class="display-3 fw-bold">Summary: </span>
+
+                <div class="edit-summary" id="edit-summary">
+                    <p class="summary-paragraph fw-normal text-muted mb-3"><%= book.summary %> </p>
+                    <div class="edit-summary-button edit" id="edit-summary-button">
+                        <button type="button" class="btn btn-primary btn-sm edit-button-summary" id="edit-button-summary" >Edit     
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                            </svg> 
+                        </button>
+                    </div>
+                </div>
+
+                <div class="update-summary hide" id="update-summary">
+                    <textarea class="summary-paragraph-input show" name="summary-paragraph-input" id="summary-paragraph-input" type="text"><%= book.summary %></textarea>
+                    <div class="update-summary-button edit">
+                        <button type="button" class="btn btn-success btn-sm update-button-summary" id="update-button-summary" data-id = "<%= book.id %>">Update  
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="p-3 pt-md-5 m-md-3 text-center bg-body-tertiary">
+
+        <div class="position-relative overflow-hidden pt-lg-5 mx-auto mt-5 ">
+        
+            <div class="text-start">
+                
+                <span class="display-3 fw-bold">Notes: </span>
+                <div class="edit-notes" id="edit-notes">
+                    <p class="fw-normal text-muted mb-3"><%= book.notes %> </p>
+                    <div class="edit-notes-button edit" id="edit-notes-button">
+                        <button type="button" class="btn btn-primary btn-sm edit-button-notes" id="edit-button-notes" data-id = "<%= book.id %>" >Edit   
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                            </svg> 
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="update-notes hide" id="update-notes">
+                    <textarea class="notes-paragraph-input show" name="notes-paragraph-input" id="notes-paragraph-input" type="text"><%= book.notes %></textarea>
+                    <div class="update-notes-button edit">
+                        <button type="button" class="btn btn-success btn-sm update-button-notes" id="update-button-notes" data-id = "<%= book.id %>">Update  
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" fill="currentColor" class="bi bi-check-circle" viewBox="0 0 16 16">
+                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                                <path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="/js/book.js"></script>
+</body>
+</html>

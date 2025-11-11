@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body class="container">
+
+
+    <!-- include header -->
+   <%- include('partials/header.ejs') %>
+
+   <div class="row row-cols-2 row-cols-md-5 g-4" >
+        <% books.forEach(book => { %>
+        
+            <div class="book col bg-body-tertiary  text-center books-container " >
+                <div class=" my-3 p-3">
+                    <h3 data-title = "<%= book.title %>" ><%= book.title %></h3>
+                </div>
+                <div class="d-flex justify-content-center">
+        
+                        <img class="book-img" data-cover="<%= book.cover ? book.cover : '/images/no-preview.jpg' %>" src="<%= book.cover ? book.cover : '/images/no-preview.jpg' %>" alt="<%= book.title %>" >
+                    
+                </div>
+            </div>
+        
+        <% }) %>
+    </div>
+    
+
+
+   <div class="row row-cols-2 row-cols-md-5 g-4 mt-5 book-form-div" > 
+
+    <form class="book-form" action="/submit" method="post">
+        <h1 class="display-3 fw-bold">Book Form</h1>
+        <div class="book-form-first-section">
+            <div class="book-form-first-first-section">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Book Title</label>
+                    <input type="text" class="form-control" id="title" name="title" placeholder="Please select a book above" readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="rating" class="form-label">Rating</label>
+                    <input type="hidden" class="form-control" id="rating" name="rating" min="1" max="5" step="1">
+
+                    <div class="star-rating" id="stars">
+                        <span class="fa fa-star star" data-value="1"></span>
+                        <span class="fa fa-star star" data-value="2"></span>
+                        <span class="fa fa-star star" data-value="3"></span>
+                        <span class="fa fa-star star" data-value="4"></span>
+                        <span class="fa fa-star star" data-value="5"></span>
+                    </div>
+                    
+                        
+                </div>
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" class="form-control" id="date" name="date">
+                </div>
+            </div>
+            <div class="book-form-first-second-section">
+                <div class="mb-3">
+                    <label for="book-image" class="form-label">Book Image</label>
+                    <img name="cover-preview" id="cover-preview" src="" alt="book-image">
+                    <input name="cover-preview-input" id="cover-preview-input" style="display: none;">
+                </div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="summary" class="form-label">Summary: </label>
+            <textarea name="summary" type="text" class="form-control" id="summary" maxlength="255" placeholder="Write a short summary"></textarea>
+          </div>
+        <div class="mb-3">
+            <label for="notes" class="form-label">Notes: </label>
+            <textarea name="notes" type="text" class="form-control" id="notes" placeholder="Write your notes"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+   </div>
+
+   
+
+    <script src="/js/main.js"></script>
+    
+</body>
+</html>

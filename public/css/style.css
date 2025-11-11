@@ -1,0 +1,93 @@
+.books-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.books-container h3{
+    font-size: 1rem;
+}
+
+.books-container p{
+    font-size: 0.75rem;
+    line-height: 0;
+}
+.book-img{
+    width: 80%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10% 10% 0% 0%;
+    border-width: 10px;
+    border-style: solid;
+    border-color: white;
+}
+
+.book-img-book{
+    width: 50%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10% 10% 0% 0%;
+    border-width: 10px;
+    border-style: solid;
+    border-color: white;
+}
+
+.book-hero{
+    display: flex;
+}
+
+.book-hero-img{
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    
+}
+
+.book-hero-desc{
+    width: 70%;
+    text-align: left;
+}
+
+
+.book-form{
+    width: 100%;
+    height: auto;
+    background-color: #f8f9fa;
+    
+}
+
+.checked{
+    color: orange;
+}
+
+.edit{
+    display: flex;
+    justify-content: end;
+}
+
+.hide{
+    display: none;
+}
+
+.show{
+    width:100%;
+    height: fit-content;
+}
+
+.book-form-first-section{
+    display: flex;
+    gap: 1.5rem;
+}
+
+.book-form-first-first-section, .book-form-first-second-section{
+    flex: 1 1 50%;
+}
+
+.books-header-section{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
