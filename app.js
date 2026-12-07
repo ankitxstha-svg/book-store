@@ -1,10 +1,18 @@
 import express from 'express';
 import pool from './db.js';
 import axios from 'axios';
+import dotenv from 'dotenv';
+
+dotenv.config({ quiet: true });
 
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
+
+// Only these column names may be used in SQL that can't take a $1 parameter
+// (ORDER BY and SET column). This blocks SQL injection through ?sort= or the update form.
+const SORTABLE_COLUMNS = ["id", "title", "date", "rating"];
+const EDITABLE_COLUMNS = ["summary", "notes"];
 
 app.set('view engine', 'ejs');
 app.set('views', './views'); 
@@ -15,7 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get("/",async (req, res)=>{
 
-    const sort = req.query.sort || "id";
+    const sort = SORTABLE_COLUMNS.includes(req.query.sort) ? req.query.sort : "id";
 
     res.locals.sort = sort;
     try {
@@ -35,6 +43,9 @@ app.get("/book/:id", async (req, res)=>{
 
     try {
         const result = await pool.query("SELECT * FROM book WHERE id = ($1);",[id]);
+        if (result.rowCount === 0) {
+            return res.status(404).send("Book not found");
+        }
         res.render("book.ejs",{book: result.rows[0]});
     } catch (error) {
         console.log(error);
@@ -44,11 +55,14 @@ app.get("/book/:id", async (req, res)=>{
 
 app.get("/search", async(req,res)=>{
     try {
-        const query = req.query.query;
+        const query = (req.query.query || "").trim();
+        if (!query) {
+            return res.redirect("/");
+        }
         const response = await axios.get(`https://openlibrary.org/search.json?title=${encodeURIComponent(query)}`);    
 
         if(!response.data.docs || response.data.docs.length === 0){
-            return res.status(500).send("books not found");
+            return res.status(404).send("No books found. <a href='/'>Go back</a>");
         }
 
         const books = response.data.docs.slice(0,10).map(book => ({
@@ -57,8 +71,6 @@ app.get("/search", async(req,res)=>{
                 ? `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`
                 : null
         }));
-
-        console.log(books);
 
         res.render("result.ejs", {books});
     } catch (error) {
@@ -94,6 +106,10 @@ app.post("/update/:id", async (req, res)=>{
         const bookID = parseInt(req.params.id);
         const updateParagraph = req.body.updateParagraph;
         const column = req.body.column;
+
+        if (!EDITABLE_COLUMNS.includes(column)) {
+            return res.status(400).send("invalid column");
+        }
 
         const result = await pool.query(`UPDATE book SET ${column} = $1 WHERE id = $2;`, [updateParagraph,bookID]);
 
