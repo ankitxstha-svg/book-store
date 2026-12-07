@@ -2,7 +2,7 @@
 
 A full-stack web app for keeping track of books I've read. Search any book through the **Open Library API**, pick its cover, give it a star rating, and save a summary and personal notes. Everything is stored in **PostgreSQL** and can be sorted, edited and deleted.
 
-**Live demo:** _add your Render link here_
+**Live demo:** https://book-store-nwo7.onrender.com (free hosting: the first visit can take up to a minute to wake up)
 
 <!-- Add screenshots: create a /screenshots folder, then uncomment
 ![Home page](screenshots/home.png)
