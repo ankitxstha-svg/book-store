@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Search results – Book Notes</title>
+    <%- include('partials/head.ejs') %>
 </head>
 <body class="container">
 
@@ -16,7 +15,7 @@
         
             <div class="book col bg-body-tertiary  text-center books-container " >
                 <div class=" my-3 p-3">
-                    <h3 data-title = "<%= book.title %>" ><%= book.title %></h3>
+                    <h3 data-title="<%= book.title %>"><%= book.title %></h3>
                 </div>
                 <div class="d-flex justify-content-center">
         
@@ -33,16 +32,16 @@
    <div class="row row-cols-2 row-cols-md-5 g-4 mt-5 book-form-div" > 
 
     <form class="book-form" action="/submit" method="post">
-        <h1 class="display-3 fw-bold">Book Form</h1>
+        <h1 class="display-5 fw-bold">Add this book</h1>
         <div class="book-form-first-section">
             <div class="book-form-first-first-section">
                 <div class="mb-3">
                     <label for="title" class="form-label">Book Title</label>
-                    <input type="text" class="form-control" id="title" name="title" placeholder="Please select a book above" readonly>
+                    <input type="text" class="form-control" id="title" name="title" placeholder="Click a book above to select it" readonly required>
                 </div>
                 <div class="mb-3">
                     <label for="rating" class="form-label">Rating</label>
-                    <input type="hidden" class="form-control" id="rating" name="rating" min="1" max="5" step="1">
+                    <input type="hidden" id="rating" name="rating">
 
                     <div class="star-rating" id="stars">
                         <span class="fa fa-star star" data-value="1"></span>
@@ -56,14 +55,14 @@
                 </div>
                 <div class="mb-3">
                     <label for="date" class="form-label">Date</label>
-                    <input type="date" class="form-control" id="date" name="date">
+                    <input type="date" class="form-control" id="date" name="date" required>
                 </div>
             </div>
             <div class="book-form-first-second-section">
                 <div class="mb-3">
-                    <label for="book-image" class="form-label">Book Image</label>
-                    <img name="cover-preview" id="cover-preview" src="" alt="book-image">
-                    <input name="cover-preview-input" id="cover-preview-input" style="display: none;">
+                    <label class="form-label">Book cover</label>
+                    <img id="cover-preview" src="" alt="Selected book cover" style="display: none; max-width: 200px;">
+                    <input type="hidden" name="cover-preview-input" id="cover-preview-input">
                 </div>
             </div>
         </div>
@@ -75,7 +74,8 @@
             <label for="notes" class="form-label">Notes: </label>
             <textarea name="notes" type="text" class="form-control" id="notes" placeholder="Write your notes"></textarea>
         </div>
-        <button type="submit" class="btn btn-primary">Submit</button>
+        <p class="text-danger" id="form-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Save book</button>
     </form>
    </div>
 

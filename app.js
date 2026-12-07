@@ -81,12 +81,20 @@ app.get("/search", async(req,res)=>{
 
 app.post("/submit", async (req, res)=>{
     try {
-        const title = req.body.title;
-        const coverPreview = req.body['cover-preview-input'];
-        const summary = req.body.summary;
-        const rating = req.body.rating;
-        const date = req.body.date;
-        const notes = req.body.notes;
+        const title = (req.body.title || "").trim();
+        const coverPreview = req.body['cover-preview-input'] || null;
+        const summary = req.body.summary || "";
+        const rating = parseInt(req.body.rating);
+        const date = req.body.date || new Date().toISOString().slice(0, 10);
+        const notes = req.body.notes || "";
+
+        // check the input before saving, so bad data gets a clear message instead of a database error
+        if (!title) {
+            return res.status(400).send("Please select a book first. <a href='javascript:history.back()'>Go back</a>");
+        }
+        if (!(rating >= 1 && rating <= 5)) {
+            return res.status(400).send("Please choose a rating from 1 to 5. <a href='javascript:history.back()'>Go back</a>");
+        }
 
         const result = await pool.query("insert into book (title, cover, summary, rating, date, notes) VALUES ($1,$2,$3,$4,$5,$6);",[title,coverPreview,summary,rating, date,notes]);
 
@@ -104,7 +112,7 @@ app.post("/submit", async (req, res)=>{
 app.post("/update/:id", async (req, res)=>{
     try {
         const bookID = parseInt(req.params.id);
-        const updateParagraph = req.body.updateParagraph;
+        const updateParagraph = req.body.updateParagraph ?? "";
         const column = req.body.column;
 
         if (!EDITABLE_COLUMNS.includes(column)) {
@@ -116,7 +124,7 @@ app.post("/update/:id", async (req, res)=>{
         if(result.rowCount > 0){
             res.status(200).send("everythings ok");
         }else{
-            res.status(500).send("internal server error");
+            res.status(404).send("book not found");
         }
     } catch (error) {
         console.log(error);

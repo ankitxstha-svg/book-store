@@ -1,14 +1,8 @@
-document.addEventListener("DOMContentLoaded", ()=>{
-    
-    const books = document.querySelectorAll(".book");
-
-    books.forEach(book => {
-        book.addEventListener("click", ()=>{
-            const id = book.querySelector('h3').dataset.id;
-            window.location.href = `/book/${id}`;
-
-        })
+document.addEventListener("DOMContentLoaded", () => {
+    // clicking a book card opens its detail page
+    document.querySelectorAll(".book").forEach(book => {
+        book.addEventListener("click", () => {
+            window.location.href = `/book/${book.dataset.id}`;
+        });
     });
-
-
 });
